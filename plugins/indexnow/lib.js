@@ -9,8 +9,9 @@ const ENDPOINT = "https://api.indexnow.org/indexnow";
 const MANIFEST = "indexnow-manifest.json";
 // Bumping the version makes the next deploy send every page again (older manifests count as
 // missing). 3: resend after the site was verified in Bing Webmaster Tools (Dec 2026), which
-// the 403 "UserForbiddedToAccessSite" replies before it asked for.
-const MANIFEST_VERSION = 3;
+// the 403 "UserForbiddedToAccessSite" replies before it asked for. 4: new key; Bing kept
+// refusing the first one (the site used Rank Math's IndexNow key when it ran on WordPress).
+const MANIFEST_VERSION = 4;
 const PENDING = ".indexnow-pending.json"; // in the repo folder, not published
 const MAX_URLS = 10000; // protocol limit per request
 
