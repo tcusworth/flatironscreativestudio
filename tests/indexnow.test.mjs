@@ -11,13 +11,17 @@ import path from "path";
 
 const require = createRequire(import.meta.url);
 const plugin = require("../plugins/indexnow/index.js");
-const { sitemapUrls, fileFor, hashPages, changedUrls, submissionBody } = plugin._test;
+const { sitemapUrls, fileFor, hashPages, changedUrls, submissionBody } = require("../plugins/indexnow/lib.js");
+
 
 let pass = 0, fail = 0;
 const check = (label, cond, extra = "") => {
   if (cond) { pass++; console.log("  PASS  " + label); }
   else { fail++; console.log("  FAIL  " + label + (extra ? "  → " + extra : "")); }
 };
+
+// Netlify fails the build if a plugin exports anything but event handlers.
+check("plugin exports only event handlers", Object.keys(plugin).every((k) => /^on[A-Z]/.test(k)), Object.keys(plugin).join(","));
 
 const S = "https://flatironscreativestudio.com";
 const xml = `<urlset><url><loc>${S}/</loc></url>\n<url><loc> ${S}/about/ </loc><lastmod>2026-11-01</lastmod></url><url><loc>${S}/old.html</loc></url></urlset>`;
