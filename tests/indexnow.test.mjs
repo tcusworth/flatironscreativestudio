@@ -50,6 +50,23 @@ const body = submissionBody(S, "abc123", [`${S}/`, "https://other.example/x"]);
 check("body has host, key and keyLocation", body.host === "flatironscreativestudio.com" && body.key === "abc123" && body.keyLocation === `${S}/abc123.txt`);
 check("other hosts dropped", body.urlList.length === 1 && body.urlList[0] === `${S}/`);
 
+// waitUntilLive: true once the live manifest has this build's timestamp and the key file answers
+const { waitUntilLive } = require("../plugins/indexnow/lib.js");
+const realFetch = globalThis.fetch;
+let served = "old";
+globalThis.fetch = async (url) => {
+  if (url.includes("indexnow-manifest.json")) return new Response(JSON.stringify({ version: 2, generated: served }));
+  if (url.includes("abc123.txt")) return served === "new" ? new Response("abc123\n") : new Response("Not found", { status: 404 });
+  return new Response("", { status: 404 });
+};
+let polls = 0;
+const flip = setInterval(() => { if (++polls === 2) served = "new"; }, 1);
+check("waits for the new deploy and key file", await waitUntilLive(S, "new", "abc123", { tries: 50, delayMs: 2 }));
+clearInterval(flip);
+served = "old";
+check("gives up after the tries run out", (await waitUntilLive(S, "new", "abc123", { tries: 3, delayMs: 1 })) === false);
+globalThis.fetch = realFetch;
+
 // onSuccess does nothing outside production
 process.env.CONTEXT = "deploy-preview";
 let shown = null;
