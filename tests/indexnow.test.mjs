@@ -55,7 +55,7 @@ const { waitUntilLive } = require("../plugins/indexnow/lib.js");
 const realFetch = globalThis.fetch;
 let served = "old";
 globalThis.fetch = async (url) => {
-  if (url.includes("indexnow-manifest.json")) return new Response(JSON.stringify({ version: 2, generated: served }));
+  if (url.includes("indexnow-manifest.json")) return new Response(JSON.stringify({ version: 3, generated: served }));
   if (url.includes("abc123.txt")) return served === "new" ? new Response("abc123\n") : new Response("Not found", { status: 404 });
   return new Response("", { status: 404 });
 };

@@ -7,8 +7,10 @@ const path = require("path");
 
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const MANIFEST = "indexnow-manifest.json";
-// Version 2: v1's first submission got a 403, so manifests from v1 count as missing and every page is sent again.
-const MANIFEST_VERSION = 2;
+// Bumping the version makes the next deploy send every page again (older manifests count as
+// missing). 3: resend after the site was verified in Bing Webmaster Tools (Dec 2026), which
+// the 403 "UserForbiddedToAccessSite" replies before it asked for.
+const MANIFEST_VERSION = 3;
 const PENDING = ".indexnow-pending.json"; // in the repo folder, not published
 const MAX_URLS = 10000; // protocol limit per request
 
