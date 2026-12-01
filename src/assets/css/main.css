@@ -73,9 +73,9 @@ ul { list-style: none; }
 
 /* ── HERO ── */
 .hero {
-  position: relative; width: 100%; height: 100vh; min-height: 700px;
+  position: relative; width: 100%; min-height: min(100svh, 960px);
   overflow: hidden; background: #1a1a0e;
-  display: flex; align-items: flex-end;
+  display: flex; align-items: center;
 }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .hero-overlay {
@@ -87,8 +87,8 @@ ul { list-style: none; }
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: .045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
-.hero-content { position: relative; z-index: 10; padding: 0 80px 80px; width: 100%; max-width: 1400px; }
-@media (max-width: 768px) { .hero-content { padding: 0 24px 64px; } }
+.hero-content { position: relative; z-index: 10; padding: 120px 80px 88px; width: 100%; max-width: 1600px; margin: 0 auto; }
+@media (max-width: 768px) { .hero-content { padding: 120px 24px 64px; } }
 
 .hero-eyebrow {
   display: flex; align-items: center; gap: 10px;
