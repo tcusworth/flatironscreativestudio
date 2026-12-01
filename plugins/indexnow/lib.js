@@ -7,6 +7,8 @@ const path = require("path");
 
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const MANIFEST = "indexnow-manifest.json";
+// Version 2: v1's first submission got a 403, so manifests from v1 count as missing and every page is sent again.
+const MANIFEST_VERSION = 2;
 const PENDING = ".indexnow-pending.json"; // in the repo folder, not published
 const MAX_URLS = 10000; // protocol limit per request
 
@@ -53,7 +55,8 @@ async function fetchPrevious(siteUrl) {
     });
     if (!res.ok) return null;
     const body = await res.json();
-    return body && typeof body.pages === "object" ? body.pages : null;
+    // A manifest from an older plugin version counts as missing, so every page is sent again.
+    return body && body.version === MANIFEST_VERSION && typeof body.pages === "object" ? body.pages : null;
   } catch {
     return null;
   }
@@ -69,13 +72,41 @@ function submissionBody(siteUrl, key, urls) {
   };
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Wait until this deploy is the one being served: the live manifest carries this build's
+// timestamp and the key file answers with the key. Netlify should already have published the
+// deploy before onSuccess runs; this confirms it, and the summary says when it couldn't.
+async function waitUntilLive(siteUrl, generated, key, { tries = 18, delayMs = 5000 } = {}) {
+  const base = siteUrl.replace(/\/$/, "");
+  for (let i = 0; i < tries; i++) {
+    try {
+      const m = await fetch(`${base}/${MANIFEST}?t=${Date.now()}`, { headers: { "cache-control": "no-cache" } });
+      const live = m.ok ? (await m.json()).generated : null;
+      const k = await fetch(`${base}/${key}.txt?t=${Date.now()}`, { headers: { "cache-control": "no-cache" } });
+      const keyOk = k.ok && (await k.text()).trim() === key;
+      if (live === generated && keyOk) return true;
+    } catch {
+      // not reachable yet
+    }
+    if (i < tries - 1) await sleep(delayMs);
+  }
+  return false;
+}
+
 async function submit(body) {
   const res = await fetch(ENDPOINT, {
     method: "POST",
     headers: { "content-type": "application/json; charset=utf-8" },
     body: JSON.stringify(body),
   });
-  return res.status;
+  let detail = "";
+  try {
+    detail = (await res.text()).trim().slice(0, 300);
+  } catch {
+    // no body
+  }
+  return { status: res.status, detail };
 }
 
 const STATUS_TEXT = {
@@ -88,6 +119,6 @@ const STATUS_TEXT = {
 };
 
 module.exports = {
-  ENDPOINT, MANIFEST, PENDING, MAX_URLS, STATUS_TEXT,
+  ENDPOINT, MANIFEST, MANIFEST_VERSION, PENDING, waitUntilLive, MAX_URLS, STATUS_TEXT,
   readKey, sitemapUrls, fileFor, hashPages, changedUrls, fetchPrevious, submissionBody, submit,
 };
