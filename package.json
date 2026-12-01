@@ -1,11 +1,12 @@
 {
   "name": "flatirons-creative-studio",
   "version": "2.0.0",
-  "description": "Flatirons Creative Studio website — Vista theme",
+  "description": "Flatirons Creative Studio website \u2014 Vista theme",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "test:uploads": "node tests/upload-functions.test.mjs"
+    "test:uploads": "node tests/upload-functions.test.mjs",
+    "test:indexnow": "node tests/indexnow.test.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1"
