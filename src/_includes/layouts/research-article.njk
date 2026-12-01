@@ -1,0 +1,37 @@
+---
+layout: base.njk
+---
+<div class="page-header"><div class="inner">
+  <div class="section-label">{{ category }}</div>
+  <h1>{{ headline }}</h1>
+  <p>By <a href="/research/trevor-cusworth/">Trevor Cusworth</a> · {{ publishedLabel }}</p>
+</div></div>
+<article class="section"><div class="inner"><div class="post-body research-body">
+  {{ content | safe }}
+  <p class="post-back"><a href="/research/">← Research &amp; Insights</a></p>
+</div></div></article>
+<section class="section"><div class="inner">
+  <h2>Continue reading</h2>
+  <p><a href="/research/white-papers/">White papers</a> · <a href="/research/beyond-the-search-box/">Beyond the Search Box</a> · <a href="/services/ai-clarity-index/">AI Clarity Index</a></p>
+</div></section>
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": articleType,
+  "headline": headline,
+  "description": description,
+  "datePublished": published,
+  "author": { "@id": "https://flatironscreativestudio.com/research/trevor-cusworth/#person" },
+  "publisher": { "@id": "https://flatironscreativestudio.com/#business" },
+  "mainEntityOfPage": "https://flatironscreativestudio.com" + page.url
+} | dump | safe }}
+</script>
+<style>
+.research-body { max-width: 760px; margin: 0 auto; }
+.research-body p,.research-body li { font-size: 18px; line-height: 1.75; }
+.research-body h2 { margin: 44px 0 16px; font-size: clamp(24px,3vw,34px); }
+.research-body h3 { margin: 28px 0 12px; }
+.research-body a { color: #a67812; font-weight: 600; }
+.research-body table { display:block; overflow-x:auto; border-collapse:collapse; margin:24px 0; }
+.research-body th,.research-body td { padding:12px; border:1px solid #ccc; text-align:left; }
+</style>

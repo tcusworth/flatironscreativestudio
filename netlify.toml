@@ -23,3 +23,8 @@
     X-Robots-Tag = "noindex, nofollow"
 
 # AI Clarity campaign deploy
+
+[[headers]]
+  for = "/research/white-papers/beyond-seo.pdf"
+  [headers.values]
+    Link = "<https://flatironscreativestudio.com/research/white-papers/beyond-seo/>; rel=\"canonical\""

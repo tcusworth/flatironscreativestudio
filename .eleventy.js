@@ -19,6 +19,8 @@ function gitLastMod(inputPath) {
 module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("gitLastMod", gitLastMod);
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy("src/research/white-papers/*.pdf");
+  eleventyConfig.addPassthroughCopy("src/research/white-papers/*.docx");
   eleventyConfig.addPassthroughCopy({"src/favicon*": "/"});
 
   return {

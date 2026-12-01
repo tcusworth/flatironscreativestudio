@@ -264,3 +264,14 @@ document.addEventListener('click', e => {
   });
   window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
 })();
+document.querySelectorAll('[data-pdf-download]').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'file_download', {
+        file_name: 'beyond-seo.pdf',
+        file_extension: 'pdf',
+        link_url: link.href
+      });
+    }
+  });
+});
