@@ -6,6 +6,11 @@
 [functions]
   node_bundler = "esbuild"
 
+# IndexNow: after a production deploy, send the pages whose HTML changed to
+# Bing and the other IndexNow engines. See plugins/indexnow/index.js.
+[[plugins]]
+  package = "./plugins/indexnow"
+
 [[redirects]]
   from = "/api/upload-url"
   to = "/.netlify/functions/upload-url"
@@ -21,6 +26,12 @@
   for = "/upload/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Page hashes used by the IndexNow plugin; not a page for search results.
+[[headers]]
+  for = "/indexnow-manifest.json"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 # AI Clarity campaign deploy
 

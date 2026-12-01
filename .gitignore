@@ -5,3 +5,4 @@ _site/
 .netlify/
 .DS_Store
 Claude outputs/
+.indexnow-pending.json
