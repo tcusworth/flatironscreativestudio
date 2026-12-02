@@ -55,6 +55,15 @@ ul { list-style: none; }
 .nav-cta { display: none; background: #c8961e; color: #fff; padding: 11px 16px; border-radius: 50px; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; transition: background .2s, transform .2s; }
 .nav-cta:hover { background: #e8b830; transform: translateY(-1px); }
 @media (min-width: 1500px) { .nav-cta { display: block; } }
+/* Tap-to-call in the header at every width (the local SEO audit looks for a phone near the top). */
+.nav-phone { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 44px; padding: 0 10px; border-radius: 50px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; color: #1a1a12; white-space: nowrap; flex-shrink: 0; transition: color .2s, background .2s; }
+.nav-phone:hover { color: #c8961e; background: rgba(0,0,0,.04); }
+.nav-phone-icon { color: #c8961e; flex-shrink: 0; }
+.nav-phone ~ .nav-burger { margin-left: 0; }
+@media (min-width: 1500px) { .nav-phone { margin-left: 4px; } }
+@media (max-width: 380px) { .nav-phone { font-size: 13px; padding: 0 6px; } }
+.has-transparent-nav .nav:not(.scrolled) .nav-phone { color: #fff; }
+.has-transparent-nav .nav:not(.scrolled) .nav-phone-icon { color: #e8b830; }
 .nav-burger { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 8px; border-radius: 6px; margin-left: auto; transition: background .2s; }
 .nav-burger:hover { background: rgba(0,0,0,.06); }
 .nav-burger span { display: block; height: 2px; background: #1a1a12; border-radius: 2px; transition: transform .3s, opacity .3s, background .4s; }
@@ -69,6 +78,7 @@ ul { list-style: none; }
 .mobile-close { position: absolute; top: 20px; right: 24px; font-size: 22px; color: #999; padding: 4px; }
 .mobile-sheet a { font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 700; color: #1a1a12; padding: 8px 0; text-transform: uppercase; letter-spacing: .02em; transition: color .2s; }
 .mobile-sheet a:hover { color: #c8961e; }
+.mobile-sheet a.mobile-phone { color: #c8961e; font-size: 20px; text-transform: none; margin-top: 12px; }
 .mobile-cta { background: #c8961e !important; color: #fff !important; padding: 12px 24px !important; border-radius: 50px; margin-top: 20px; text-align: center; font-size: 16px !important; }
 
 /* ── HERO ── */
