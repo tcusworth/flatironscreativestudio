@@ -16,6 +16,28 @@ layout: base.njk
       <span class="pricing-chip">{{ pricing }}</span>
     </div>
 
+    {% if localWork %}
+    <h2 class="section-h" style="margin:64px 0 28px;font-size:clamp(26px,3vw,40px)">{{ localWorkHeading | safe }}</h2>
+    <div class="work-full-grid local-work-grid">
+      {% for w in localWork %}
+      {% if w.url %}<a href="{{ w.url }}" target="_blank" rel="noopener" class="work-full-card fade-up">{% else %}<div class="work-full-card fade-up">{% endif %}
+        {% if w.img %}<div class="work-thumb">
+          <picture><source srcset="/assets/img/{{ w.img }}.avif" type="image/avif"><source srcset="/assets/img/{{ w.img }}.webp" type="image/webp"><img src="/assets/img/{{ w.img }}.png" alt="{{ w.client }} homepage" width="{{ w.imgW }}" height="{{ w.imgH }}" loading="lazy" decoding="async"></picture>
+        </div>{% endif %}
+        <div class="work-body">
+          <div class="work-client">{{ w.client }}</div>
+          <div class="work-tagline">{{ w.where }}</div>
+          <div class="work-services">{{ w.services }}</div>
+          {% if w.url %}<div class="work-foot">
+            <span class="site">{{ w.site }}</span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+          </div>{% endif %}
+        </div>
+      {% if w.url %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
     <h2 class="section-h" style="margin:64px 0 28px;font-size:clamp(26px,3vw,40px)">What's <em>included</em></h2>
     <div class="svc-full-grid svc-detail-grid">
       {% for item in includes %}
@@ -65,7 +87,7 @@ layout: base.njk
       "mainEntityOfPage": "https://flatironscreativestudio.com" + page.url,
       "provider": { "@id": "https://flatironscreativestudio.com/#business" },
       "offers": ({ "@type": "Offer", "price": price, "priceCurrency": "USD", "url": "https://flatironscreativestudio.com" + page.url } if price else undefined),
-      "areaServed": [
+      "areaServed": areaServed or [
         { "@type": "City", "name": "Boulder" },
         { "@type": "State", "name": "Colorado" }
       ]
@@ -89,5 +111,6 @@ layout: base.njk
 .svc-detail-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .svc-related { margin-top: 48px; font-size: 15px; color: #666; }
 .svc-related a { color: #c8961e; font-weight: 600; }
+.local-work-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 @media (max-width: 760px) { .svc-detail-intro p { font-size: 16px; } }
 </style>
