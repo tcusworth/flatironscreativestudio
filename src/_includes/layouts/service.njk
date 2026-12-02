@@ -86,6 +86,7 @@ layout: base.njk
       "url": "https://flatironscreativestudio.com" + page.url,
       "mainEntityOfPage": "https://flatironscreativestudio.com" + page.url,
       "provider": { "@id": "https://flatironscreativestudio.com/#business" },
+      "offers": ({ "@type": "Offer", "price": price, "priceCurrency": "USD", "url": "https://flatironscreativestudio.com" + page.url } if price else undefined),
       "areaServed": areaServed or [
         { "@type": "City", "name": "Boulder" },
         { "@type": "State", "name": "Colorado" }
