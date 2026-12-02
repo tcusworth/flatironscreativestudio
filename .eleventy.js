@@ -21,6 +21,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/research/white-papers/*.pdf");
   eleventyConfig.addPassthroughCopy("src/research/white-papers/*.docx");
+  eleventyConfig.addPassthroughCopy("src/ai-toolkit/*.pdf");
   eleventyConfig.addPassthroughCopy({"src/favicon*": "/"});
 
   return {
