@@ -4,7 +4,7 @@ layout: base.njk
 <div class="page-header">
   <div class="inner">
     <div class="section-label">{{ eyebrow }}</div>
-    <h1 style="font-size:clamp(44px,7vw,96px)">{{ h1 | safe }}</h1>
+    <h1>{{ h1 | safe }}</h1>
     <p>{{ lead }}</p>
   </div>
 </div>
@@ -17,7 +17,7 @@ layout: base.njk
     </div>
 
     {% if localWork %}
-    <h2 class="section-h" style="margin:64px 0 28px;font-size:clamp(26px,3vw,40px)">{{ localWorkHeading | safe }}</h2>
+    <h2 class="section-h svc-sub">{{ localWorkHeading | safe }}</h2>
     <div class="work-full-grid local-work-grid">
       {% for w in localWork %}
       {% if w.url %}<a href="{{ w.url }}" target="_blank" rel="noopener" class="work-full-card fade-up">{% else %}<div class="work-full-card fade-up">{% endif %}
@@ -38,10 +38,10 @@ layout: base.njk
     </div>
     {% endif %}
 
-    <h2 class="section-h" style="margin:64px 0 28px;font-size:clamp(26px,3vw,40px)">What's <em>included</em></h2>
+    <h2 class="section-h svc-sub">What's <em>included</em></h2>
     <div class="svc-full-grid svc-detail-grid">
       {% for item in includes %}
-      <div class="svc-full-card fade-up" style="--accent:#C8961E">
+      <div class="svc-full-card">
         <h3>{{ item.title }}</h3>
         <p>{{ item.text }}</p>
       </div>
@@ -49,10 +49,10 @@ layout: base.njk
     </div>
 
     {% if related %}
-    <div class="svc-related fade-up">
-      <strong>Related:</strong>
-      {% for r in related %}<a href="{{ r.url }}">{{ r.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
-    </div>
+    <nav class="svc-related" aria-label="Related pages">
+      <h2 class="svc-related-h">Related</h2>
+      <ul>{% for r in related %}<li><a href="{{ r.url }}">{{ r.label }}</a></li>{% endfor %}</ul>
+    </nav>
     {% endif %}
   </div>
 </section>
@@ -62,13 +62,12 @@ layout: base.njk
     <h2>{{ ctaHeading | safe }}</h2>
     <p>{{ ctaText }}</p>
     <div class="cta-row">
+      <a href="/book/" class="btn btn-amber btn-xl" data-cal data-service="{{ serviceName }}" data-cta-location="service-page">Book a free 30-minute call</a>
       {% if serviceName == 'AI Clarity Index' or serviceName == 'AI Business Profile & Entity Verification' %}
-      <a href="/ai-clarity-check/" class="btn btn-amber btn-xl" data-service="{{ serviceName }}" data-cta-location="service-page">Get an AI Clarity Check ↗</a>
+      <a href="/ai-clarity-check/" class="btn btn-ghost-light btn-xl" data-service="{{ serviceName }}" data-cta-location="service-page">Get an AI Clarity Check</a>
       {% else %}
-      <a href="/contact/?service={{ serviceName | urlencode }}&source=service-page" class="btn btn-amber btn-xl" data-service="{{ serviceName }}" data-cta-location="service-page">Talk about {{ serviceName }} ↗</a>
+      <a href="/contact/?service={{ serviceName | urlencode }}&source=service-page" class="btn btn-ghost-light btn-xl" data-service="{{ serviceName }}" data-cta-location="service-page">Send a message</a>
       {% endif %}
-      <a href="#" class="btn btn-ghost-light btn-xl" data-cal data-service="{{ serviceName }}" data-cta-location="service-page">Book a free 30-min call ↗</a>
-      <a href="/work/" class="btn btn-ghost-light btn-xl">See our work</a>
     </div>
   </div>
 </div>
@@ -106,11 +105,13 @@ layout: base.njk
 
 <style>
 .svc-detail-intro { max-width: 760px; }
-.svc-detail-intro p { font-size: 18px; line-height: 1.75; color: #444; margin-bottom: 18px; }
-.pricing-chip { display:inline-block; margin-top:8px; padding:8px 18px; border-radius:50px; background:#13120d; color:#c8961e; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-.svc-detail-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.svc-related { margin-top: 48px; font-size: 15px; color: #666; }
-.svc-related a { color: #c8961e; font-weight: 600; }
-.local-work-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-@media (max-width: 760px) { .svc-detail-intro p { font-size: 16px; } }
+.svc-detail-intro p { font-size: 19px; line-height: 1.7; color: var(--ink-2); margin-bottom: 18px; }
+.pricing-chip { display: inline-block; margin-top: 8px; padding: 10px 16px; background: var(--stone); border-left: 4px solid var(--slab); font-size: 18px; font-weight: 750; font-stretch: 110%; color: var(--ink); }
+.svc-related { margin-top: 56px; }
+.svc-related-h { font-size: 16px; font-weight: 650; font-stretch: 100%; margin-bottom: 10px; }
+.svc-related ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.svc-related a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: var(--radius); font-weight: 600; font-size: 15.5px; transition: border-color .2s; }
+.svc-related a:hover { border-color: var(--ink); }
+.local-work-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+@media (max-width: 760px) { .svc-detail-intro p { font-size: 17px; } }
 </style>

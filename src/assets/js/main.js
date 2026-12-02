@@ -190,24 +190,20 @@ document.addEventListener('click', e => {
   window.open(url.toString(), '_blank', 'noopener');
 });
 
-// ── Hero cinematic settle ──
+// ── Home: recent work list drives the large screenshot ──
 (function() {
-  const hero = document.querySelector('.hero');
-  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let raf = null;
-  let h = window.innerHeight;   // cached; measured by ResizeObserver, never read during scroll
-  function update() {
-    raf = null;
-    const p = Math.min(1, Math.max(0, window.scrollY / h));
-    hero.style.setProperty('--hp', p.toFixed(4));
+  const root = document.querySelector('[data-work-index]');
+  if (!root) return;
+  const rows = root.querySelectorAll('[data-shot]');
+  const shots = root.querySelectorAll('[data-shot-img]');
+  function show(key) {
+    rows.forEach(r => r.classList.toggle('is-on', r.dataset.shot === key));
+    shots.forEach(p => { p.hidden = p.dataset.shotImg !== key; });
   }
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => { h = hero.offsetHeight || window.innerHeight; update(); }).observe(hero);
-  } else {
-    window.addEventListener('resize', () => { h = hero.offsetHeight || window.innerHeight; update(); });
-  }
-  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  raf = requestAnimationFrame(update);
+  rows.forEach(r => {
+    r.addEventListener('mouseenter', () => show(r.dataset.shot));
+    r.addEventListener('focus', () => show(r.dataset.shot));
+  });
 })();
 
 // ── Stagger indices for revealed groups and the mobile sheet ──
@@ -219,26 +215,6 @@ document.addEventListener('click', e => {
   groups.forEach(sel => {
     document.querySelectorAll(sel).forEach(g => {
       Array.from(g.children).forEach((el, i) => el.style.setProperty('--i', i));
-    });
-  });
-})();
-
-// ── Magnetic primary buttons ──
-(function() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!matchMedia('(hover: hover)').matches) return;
-  document.querySelectorAll('.hero-cta, .nav-cta, .filter-explore-btn').forEach(btn => {
-    btn.setAttribute('data-magnet', '');
-    btn.addEventListener('pointermove', e => {
-      const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-      const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-      btn.style.setProperty('--mx', (dx * 8).toFixed(2) + 'px');
-      btn.style.setProperty('--my', (dy * 6).toFixed(2) + 'px');
-    });
-    btn.addEventListener('pointerleave', () => {
-      btn.style.setProperty('--mx', '0px');
-      btn.style.setProperty('--my', '0px');
     });
   });
 })();

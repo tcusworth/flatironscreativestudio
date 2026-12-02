@@ -17,7 +17,7 @@
 
     gtag('config', 'G-P9KNK007X1');
   </script>
-  <title>{{ title if title else "Flatirons Creative Studio — Boulder's senior digital marketing agency" }}</title>
+  <title>{{ title if title else "Flatirons Creative Studio, Boulder digital marketing" }}</title>
   <meta name="description" content="{{ description if description else 'A senior Boulder digital marketing agency: web design, SEO, social campaigns, AI search visibility and AI consulting.' }}">
   <link rel="canonical" href="https://flatironscreativestudio.com{{ page.url }}">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
@@ -28,10 +28,8 @@
   <meta property="og:url" content="https://flatironscreativestudio.com{{ page.url }}">
   <meta property="og:image" content="https://flatironscreativestudio.com/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
+  <meta name="theme-color" content="#221A3B">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,8 +77,7 @@
         },
         "founder": {
           "@type": "Person",
-          "name": "Trevor Cusworth",
-          "sameAs": "https://linkedin.com/in/trevorcusworth"
+          "name": "Trevor Cusworth"
         }
       },
       {
@@ -95,57 +92,55 @@
   </script>
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
-<body class="{{ 'has-transparent-nav' if page.url == '/' else '' }}">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" id="nav">
+<header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">
-      <img src="/assets/img/logo-88.webp" alt="Flatirons Creative Studio" class="nav-logo-img" width="44" height="44" fetchpriority="high" decoding="async">
+    <a href="/" class="nav-logo" aria-label="Flatirons Creative Studio, home">
+      <img src="/assets/img/flatirons-mark.webp" alt="" class="nav-logo-img" width="162" height="80" fetchpriority="high" decoding="async">
       <span class="nav-logo-name">Flatirons <em>Creative Studio</em></span>
     </a>
-    <div class="nav-links">
-      <a href="/services/" {% if page.url == '/services/' %}class="active"{% endif %}>Services</a>
-      <a href="/work/"     {% if page.url == '/work/'     %}class="active"{% endif %}>Work</a>
-      <a href="/blog/"     {% if page.url == '/blog/'     %}class="active"{% endif %}>Blog</a>
-      <a href="/research/" {% if page.url and page.url.startsWith('/research/') %}class="active"{% endif %}>Research &amp; Insights</a>
-      <a href="/about/"    {% if page.url == '/about/'    %}class="active"{% endif %}>About</a>
-      <a href="/contact/"  {% if page.url == '/contact/'  %}class="active"{% endif %}>Contact</a>
-      <a href="/book/"     {% if page.url == '/book/'     %}class="active"{% endif %}>Book</a>
-      <a href="https://portal.fcstudio.us" target="_blank" rel="noopener">Client Portal ↗</a>
-    </div>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/services/" {% if page.url and page.url.startsWith('/services/') %}class="active" aria-current="page"{% endif %}>Services</a>
+      <a href="/work/" {% if page.url == '/work/' %}class="active" aria-current="page"{% endif %}>Work</a>
+      <a href="/research/" {% if page.url and page.url.startsWith('/research/') %}class="active" aria-current="page"{% endif %}>Research</a>
+      <a href="/about/" {% if page.url == '/about/' %}class="active" aria-current="page"{% endif %}>About</a>
+      <a href="/contact/" {% if page.url == '/contact/' %}class="active" aria-current="page"{% endif %}>Contact</a>
+    </nav>
     <a href="tel:+17204693477" class="nav-phone" aria-label="Call Flatirons Creative Studio at (720) 469-3477">
       <svg class="nav-phone-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
       <span>(720) 469-3477</span>
     </a>
-    <a href="/ai-clarity-check/" class="nav-cta">Get an AI Clarity Check ↗</a>
-    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+    <a href="/book/" class="nav-cta" data-cal data-cta-location="nav">Book a free call</a>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
       <span></span><span></span><span></span>
     </button>
   </div>
-</nav>
+</header>
 
 <div class="mobile-backdrop" id="mobileBackdrop"></div>
-<nav class="mobile-sheet" id="mobileSheet">
-  <button class="mobile-close" id="mobileClose" aria-label="Close">✕</button>
+<nav class="mobile-sheet" id="mobileSheet" aria-label="Menu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
   <a href="/services/">Services</a>
   <a href="/work/">Work</a>
-  <a href="/blog/">Blog</a>
-  <a href="/research/">Research &amp; Insights</a>
+  <a href="/research/">Research</a>
   <a href="/about/">About</a>
   <a href="/contact/">Contact</a>
-  <a href="/book/">Book</a>
-  <a href="https://portal.fcstudio.us" target="_blank" rel="noopener">Client Portal ↗</a>
+  <a href="/blog/">Blog</a>
   <a href="tel:+17204693477" class="mobile-phone">Call (720) 469-3477</a>
-  <a href="/ai-clarity-check/" class="mobile-cta">Get an AI Clarity Check ↗</a>
+  <a href="/book/" class="mobile-cta" data-cal data-cta-location="mobile-menu">Book a free call</a>
 </nav>
 
+<main id="main">
 {{ content | safe }}
+</main>
 
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="/assets/img/logo-88.webp" alt="Flatirons Creative Studio" class="footer-logo-img" width="44" height="44" loading="lazy" decoding="async">
-      <p>A senior Boulder digital marketing agency: web design, SEO, social media campaigns, AI Clarity Index audits and AI consulting.</p>
+      <img src="/assets/img/flatirons-mark.webp" alt="Flatirons Creative Studio" class="footer-logo-img" width="162" height="80" loading="lazy" decoding="async">
+      <p>Websites, local search and AI visibility for businesses on Colorado’s Front Range. Run by Trevor Cusworth in Boulder.</p>
       <div class="footer-contact">
         <a href="tel:+17204693477">(720) 469-3477</a>
         <a href="mailto:tcusworth@fcstudio.us">tcusworth@fcstudio.us</a>
@@ -153,44 +148,43 @@
       </div>
     </div>
     <div class="footer-col">
-      <h6>Services</h6>
+      <h2>Services</h2>
       <ul>
-        <li><a href="/ai-clarity-check/">Get an AI Clarity Check</a></li>
-        <li><a href="/services/ai-clarity-index/">AI Clarity Index</a></li>
-        <li><a href="/services/web-design-boulder/">Web design &amp; build</a></li>
-        <li><a href="/services/seo-retainer/">SEO retainer</a></li>
-        <li><a href="/services/social-media-campaigns/">Social media campaigns</a></li>
-        <li><a href="/services/ai-productivity-consulting/">AI productivity consulting</a></li>
-        <li><a href="/services/chatgpt-business-visibility/">AI business profile verification</a></li>
-        <li><a href="/services/pipeline-operating-system/">Pipeline Operating System</a></li>
-        <li><a href="/services/local-growth-system/">Local Growth System</a></li>
+        <li><a href="/services/web-design-boulder/">Website design and build</a></li>
         <li><a href="/services/local-seo-audit/">Local SEO audit</a></li>
+        <li><a href="/services/seo-retainer/">SEO retainer</a></li>
+        <li><a href="/services/ai-clarity-index/">AI Clarity Index</a></li>
+        <li><a href="/ai-clarity-check/">AI Clarity Check</a></li>
+        <li><a href="/services/local-growth-system/">Local Growth System</a></li>
+        <li><a href="/services/social-media-campaigns/">Social media campaigns</a></li>
+        <li><a href="/services/">All services</a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <h6>Company</h6>
+      <h2>Areas</h2>
+      <ul>
+        <li><a href="/services/web-design-boulder/">Boulder</a></li>
+        <li><a href="/services/web-design-longmont/">Longmont and Boulder County</a></li>
+        <li><a href="/services/web-design-denver/">Denver</a></li>
+        <li><a href="/services/web-design-fort-collins/">Fort Collins</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Studio</h2>
       <ul>
         <li><a href="/work/">Work</a></li>
         <li><a href="/about/">About</a></li>
+        <li><a href="/research/">Research</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li><a href="/research/">Research &amp; Insights</a></li>
         <li><a href="/contact/">Contact</a></li>
-        <li><a href="/book/">Book</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h6>Elsewhere</h6>
-      <ul>
-        <li><a href="https://aiclarityindex.com" target="_blank" rel="noopener">AI Clarity Index ↗</a></li>
-        <li><a href="https://linkedin.com/in/trevorcusworth" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/sms-terms/">SMS Terms</a></li>
+        <li><a href="https://portal.fcstudio.us" target="_blank" rel="noopener">Client portal</a></li>
+        <li><a href="https://aiclarityindex.com" target="_blank" rel="noopener">aiclarityindex.com</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bar">
-    <span>© 2026 Flatirons Creative Studio · Boulder, Colorado</span>
-    <span>Built with intention.</span>
+    <span>© 2026 Flatirons Creative Studio, Boulder, Colorado</span>
+    <span><a href="/privacy/">Privacy</a>&nbsp;&nbsp; <a href="/sms-terms/">SMS terms</a></span>
   </div>
 </footer>
 
