@@ -1,0 +1,158 @@
+---
+layout: base.njk
+title: "Free AI Toolkit for Small Business | Flatirons Creative Studio"
+description: "Free downloads for small business owners: an AI prompt cheat sheet with 30 fill-in-the-blank prompts and a plain-English guide to ChatGPT, Claude, Gemini, Copilot and the new AI agents."
+permalink: /ai-toolkit/
+---
+
+<style>
+  .tk-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 760px) { .tk-grid { grid-template-columns: 1fr 1fr; } }
+  .tk-card { background: #f5f0e8; border: 1.5px solid rgba(0,0,0,.07); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .tk-card h3 { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; color: #1a1a12; line-height: 1.25; }
+  .tk-card p { font-size: 15px; color: #555; line-height: 1.65; }
+  .tk-card ul { margin: 0; padding-left: 20px; font-size: 14px; color: #555; line-height: 1.7; }
+  .tk-meta { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c8961e; }
+  .tk-card .tk-actions { margin-top: auto; padding-top: 8px; }
+  .tk-locked { font-size: 13px; color: #888; font-style: italic; }
+  .tk-card [hidden] { display: none !important; }
+  .tk-form-wrap { max-width: 640px; }
+  .tk-soon { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+  @media (min-width: 760px) { .tk-soon { grid-template-columns: 1fr 1fr; } }
+  .tk-soon div { background: #fff; border: 1.5px dashed rgba(0,0,0,.12); border-radius: 14px; padding: 18px 20px; font-size: 14px; color: #555; line-height: 1.55; }
+  .tk-soon strong { display: block; color: #1a1a12; font-size: 15px; margin-bottom: 4px; }
+  .tk-section-title { font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 700; color: #1a1a12; margin-bottom: 8px; }
+  .tk-lead { font-size: 16px; color: #555; line-height: 1.65; max-width: 60ch; margin-bottom: 28px; }
+</style>
+
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="eyebrow">Free AI Toolkit</div>
+    <h1>Put AI to work.<br><em>Starting today.</em></h1>
+    <p>Practical, plain-English downloads for small business owners, from the AI for Small Business Academy. No jargon and no fluff, just tools you can use this week.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="inner">
+
+    <h2 class="tk-section-title">What's in the toolkit</h2>
+    <p class="tk-lead">Enter your name and email below to unlock the downloads. You'll also hear from us when new tools are added.</p>
+
+    <div class="tk-grid">
+      <div class="tk-card">
+        <div class="tk-meta">PDF · 8 pages</div>
+        <h3>AI Prompt Cheat Sheet for Small Business</h3>
+        <p>30 fill-in-the-blank prompts you can paste into ChatGPT, Claude, Gemini or Copilot.</p>
+        <ul>
+          <li>Customer emails, follow-ups and overdue invoices</li>
+          <li>Social posts, newsletters and website headlines</li>
+          <li>Google review replies and review requests</li>
+          <li>Quotes, proposals, SOPs, job posts and spreadsheets</li>
+          <li>Power-up phrases that improve any prompt</li>
+        </ul>
+        <div class="tk-actions">
+          <a href="/ai-toolkit/ai-prompt-cheat-sheet.pdf" class="btn btn-amber" data-tk-download data-pdf-download download hidden>Download the cheat sheet ↓</a>
+          <span class="tk-locked" data-tk-locked>Unlocks when you sign up below</span>
+        </div>
+      </div>
+
+      <div class="tk-card">
+        <div class="tk-meta">PDF · 9 pages</div>
+        <h3>AI Assistants &amp; Agents: A Plain-English Guide</h3>
+        <p>What ChatGPT, Claude, Gemini, Copilot, Grok, Meta AI and Perplexity are each good for, what they cost, and how the new AI agents work.</p>
+        <ul>
+          <li>Chatbots vs. agents, explained simply</li>
+          <li>Side-by-side comparison with current pricing</li>
+          <li>Which tool to use for which job</li>
+          <li>Grok Bot, Meta Muse, OpenAI dots, Claude Duet and Gemini Spark</li>
+          <li>Privacy and safety habits for your business</li>
+        </ul>
+        <div class="tk-actions">
+          <a href="/ai-toolkit/ai-assistants-and-agents-guide.pdf" class="btn btn-amber" data-tk-download data-pdf-download download hidden>Download the guide ↓</a>
+          <span class="tk-locked" data-tk-locked>Unlocks when you sign up below</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tk-form-wrap" style="margin-top:56px" id="get-toolkit">
+      <h2 class="tk-section-title">Get the toolkit</h2>
+      <p class="tk-lead" style="margin-bottom:20px">Free. We'll email you when new tools are added, and you can unsubscribe anytime.</p>
+
+      <form class="contact-form" id="toolkitForm" action="https://formspree.io/f/meagknqq" method="POST">
+        <input type="hidden" name="form_name" value="AI Toolkit download">
+        <input type="hidden" name="_subject" value="New AI Toolkit download">
+        <input type="hidden" name="lead_source" id="lead-source">
+        <input type="hidden" name="lead_medium" id="lead-medium">
+        <input type="hidden" name="lead_campaign" id="lead-campaign">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="field">
+            <label for="tk-fname">First name</label>
+            <input type="text" id="tk-fname" name="first_name" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="tk-lname">Last name</label>
+            <input type="text" id="tk-lname" name="last_name" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="field">
+          <label for="tk-email">Email</label>
+          <input type="email" id="tk-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="tk-company">Business name (optional)</label>
+          <input type="text" id="tk-company" name="company" autocomplete="organization">
+        </div>
+
+        <button type="submit" class="btn btn-amber btn-lg" id="toolkitSubmit" style="align-self:flex-start">
+          <span class="btn-label">Unlock the toolkit</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </button>
+
+        <p id="toolkitSent" hidden style="color:#3a7a4a;font-weight:600;margin-top:8px">✓ You're in. Your downloads are unlocked above.</p>
+        <p id="toolkitError" hidden style="color:#a04040;font-weight:600;margin-top:8px">Something went wrong. Email us at tcusworth@fcstudio.us and we'll send the files directly.</p>
+        <p style="font-size:13px;color:#888;margin-top:4px">See our <a href="/privacy/">Privacy Policy</a>.</p>
+      </form>
+    </div>
+
+    <div style="margin-top:64px">
+      <h2 class="tk-section-title">Coming soon to the toolkit</h2>
+      <p class="tk-lead" style="margin-bottom:0">Sign up once and you'll get these as they're released.</p>
+      <div class="tk-soon">
+        <div><strong>"Before you hit send" checklist</strong>A one-page check for AI-written emails, posts and quotes.</div>
+        <div><strong>30-day social content calendar</strong>A month of posts, with the prompts built in.</div>
+        <div><strong>Google review reply templates</strong>Prompts for positive, neutral and negative reviews.</div>
+        <div><strong>Get found by AI checklist</strong>Steps to help ChatGPT and Gemini recommend your business.</div>
+        <div><strong>Brand voice worksheet</strong>Fill it in once so AI writes like you.</div>
+        <div><strong>90-day AI action plan</strong>Pick one task to hand to AI and track the time it saves.</div>
+      </div>
+    </div>
+
+    <div class="contact-card" style="margin-top:64px;max-width:640px">
+      <h4>Want help putting AI to work in your business?</h4>
+      <p>Flatirons Creative Studio helps Boulder-area businesses get found online, answer every lead, and use AI to save time. Book a free 30-minute call and we'll tell you what we'd do first.</p>
+      <a href="#" class="btn btn-dark" data-cal data-service="AI Toolkit" data-cta-location="ai-toolkit">Book a free call ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    var KEY = 'fcs_ai_toolkit_unlocked';
+    function unlock() {
+      document.querySelectorAll('[data-tk-download]').forEach(function (a) { a.hidden = false; });
+      document.querySelectorAll('[data-tk-locked]').forEach(function (s) { s.hidden = true; });
+    }
+    try { if (localStorage.getItem(KEY) === '1') unlock(); } catch (e) {}
+    var form = document.getElementById('toolkitForm');
+    if (!form) return;
+    form.addEventListener('lead:sent', function () {
+      unlock();
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      var first = document.querySelector('[data-tk-download]');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
+</script>

@@ -125,7 +125,8 @@ function trackEvent(name, parameters) {
 (function() {
   const forms = [
     { formId: 'contactForm', submitId: 'contactSubmit', sentId: 'sent',       errId: 'sendError',   resetLabel: 'Send enquiry' },
-    { formId: 'intakeForm',  submitId: 'intakeSubmit',  sentId: 'intakeSent', errId: 'intakeError',  resetLabel: 'Send project details' }
+    { formId: 'intakeForm',  submitId: 'intakeSubmit',  sentId: 'intakeSent', errId: 'intakeError',  resetLabel: 'Send project details' },
+    { formId: 'toolkitForm', submitId: 'toolkitSubmit', sentId: 'toolkitSent', errId: 'toolkitError', resetLabel: 'Unlock the toolkit' }
   ];
   forms.forEach(({ formId, submitId, sentId, errId, resetLabel }) => {
     const form = document.getElementById(formId);
@@ -159,6 +160,7 @@ function trackEvent(name, parameters) {
             lead_source: form.querySelector('#lead-source')?.value || 'direct'
           });
           if (sent) sent.hidden = false;
+          form.dispatchEvent(new CustomEvent('lead:sent'));
           form.reset();
           form.querySelectorAll('.chip.on').forEach(c => c.classList.remove('on'));
         }
@@ -268,7 +270,7 @@ document.querySelectorAll('[data-pdf-download]').forEach((link) => {
   link.addEventListener('click', () => {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'file_download', {
-        file_name: 'beyond-seo.pdf',
+        file_name: new URL(link.href, location.href).pathname.split('/').pop(),
         file_extension: 'pdf',
         link_url: link.href
       });
