@@ -38,7 +38,7 @@ layout: base.njk
     </div>
     {% endif %}
 
-    <h2 class="section-h svc-sub">What's <em>included</em></h2>
+    <h2 class="section-h svc-sub">What’s included</h2>
     <div class="svc-full-grid svc-detail-grid">
       {% for item in includes %}
       <div class="svc-full-card">
@@ -60,13 +60,13 @@ layout: base.njk
 <div class="cta-band">
   <div class="inner">
     <h2>{{ ctaHeading | safe }}</h2>
-    <p>{{ ctaText }}</p>
+    <p>{{ ctaText }} Or call <a href="tel:+17204693477">(720) 469-3477</a>.</p>
     <div class="cta-row">
       <a href="/book/" class="btn btn-amber btn-xl" data-cal data-service="{{ serviceName }}" data-cta-location="service-page">Book a free 30-minute call</a>
       {% if serviceName == 'AI Clarity Index' or serviceName == 'AI Business Profile & Entity Verification' %}
       <a href="/ai-clarity-check/" class="btn btn-ghost-light btn-xl" data-service="{{ serviceName }}" data-cta-location="service-page">Get an AI Clarity Check</a>
       {% else %}
-      <a href="/contact/?service={{ serviceName | urlencode }}&source=service-page" class="btn btn-ghost-light btn-xl" data-service="{{ serviceName }}" data-cta-location="service-page">Send a message</a>
+      <a href="/contact/?service={{ serviceName | urlencode }}&source=service-page" class="btn btn-ghost-light btn-xl" data-service="{{ serviceName }}" data-cta-location="service-page">Send me a message</a>
       {% endif %}
     </div>
   </div>
