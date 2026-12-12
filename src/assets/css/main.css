@@ -187,7 +187,7 @@ h1 em, h2 em, h3 em, h4 em { font-style: normal; color: inherit; font-weight: in
 @media (min-width: 820px) { .svc-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; } }
 .svc-full-card { display: flex; flex-direction: column; gap: 12px; padding: 32px 0; border-bottom: 1px solid var(--line); }
 .svc-full-card .num { color: var(--sky-ink); }
-.svc-full-card h3 { font-size: var(--t-h3); font-stretch: 110%; font-weight: 750; color: var(--ink); }
+.svc-full-card h2, .svc-full-card h3 { font-size: var(--t-h3); font-stretch: 110%; font-weight: 750; color: var(--ink); }
 .svc-full-card p { font-size: 16.5px; line-height: 1.65; color: var(--ink-2); flex: 1; max-width: 60ch; }
 .svc-full-card .pricing, .pricing-chip { align-self: flex-start; font-weight: 700; font-stretch: 108%; font-size: 16px; color: var(--ink); }
 .svc-full-card .svc-more { color: var(--plum); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; align-self: flex-start; }
