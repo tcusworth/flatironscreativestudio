@@ -6,6 +6,7 @@ layout: base.njk
     <div class="section-label">{{ eyebrow }}</div>
     <h1>{{ h1 | safe }}</h1>
     <p>{{ lead }}</p>
+    <p class="svc-contact-nudge">Need a quick answer? <a href="tel:+17204693477">(720) 469-3477</a> · <a href="/contact/?service={{ serviceName | urlencode }}&amp;source=service-page">Send a project enquiry</a></p>
   </div>
 </div>
 
@@ -123,6 +124,8 @@ layout: base.njk
 </script>
 
 <style>
+.svc-contact-nudge { margin: 12px 0 0; font-size: 15px; color: var(--ink-2); }
+.svc-contact-nudge a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .svc-detail-intro { max-width: 760px; }
 .svc-buyer-guide { margin: 56px 0; padding: clamp(24px, 4vw, 40px); background: var(--stone); border-radius: var(--radius); }
 .svc-buyer-intro { max-width: 760px; color: var(--ink-2); line-height: 1.7; }
