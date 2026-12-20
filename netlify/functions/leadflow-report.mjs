@@ -9,7 +9,8 @@ export default async function handler(req) {
   try{p=await req.json()}catch{return reply(400)}
   if(!p || ![p.name,p.company].every(x=>typeof x==="string"&&x.length<=80&&!/[<>\x00-\x1f]/.test(x)) ||
      typeof p.email!=="string"||p.email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(p.email)||/[<>,;\x00-\x1f]/.test(p.email)||p.email.split('@').length!==2)return reply(400);
-  const key=globalThis.Netlify?.env?.get?.("LEADFLOW_API_KEY") || process.env["LEADFLOW_API_KEY"];
+  const readKey = name => globalThis.Netlify?.env?.get?.(name) || process.env[name];
+  const key = readKey("LEADFLOW_API_KEY") || readKey("LEADFLOW_API_key");
   if(!key){console.warn("Leadflow configuration unavailable");return reply(503);}
   const [first,...last]=p.name.trim().split(/\s+/);
   const lead={email:p.email.toLowerCase(),first_name:first||undefined,last_name:last.join(" ")||undefined,
