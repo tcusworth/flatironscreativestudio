@@ -42,7 +42,7 @@ function offer(scores,k,m){
  <label>Firm (optional)<input autocomplete="organization" maxlength="80" name="firm"></label>
  <label>Work email<input type="email" autocomplete="email" required maxlength="254" name="email"></label>
  <input name="website" hidden tabindex="-1" autocomplete="off">
- <p>Requesting a report shares your contact details and four scores with Flatirons for this request. We save contact details in Leadflow Desk. <a href="/privacy/">Privacy policy</a></p>
+ <p>Requesting a report shares your contact details and four scores with Flatirons for this request. We save your contact details, scores and suggested experiment in Leadflow Desk. <a href="/privacy/">Privacy policy</a></p>
  <button type="submit" class="action">Request my report</button><p role="status" aria-live="polite"></p>`;
  el.append(f);
  const status=f.querySelector('[role=status]'),submit=f.querySelector('button');
@@ -67,7 +67,7 @@ function offer(scores,k,m){
   }
   let recorded=false;
   try{
-   const sync=await fetch('/.netlify/functions/leadflow-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:p.name,company:p.company,email:p.email}),keepalive:true,signal:AbortSignal.timeout(7500)});
+   const sync=await fetch('/.netlify/functions/leadflow-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:p.name,company:p.company,email:p.email,scores:p.scores,submission_id:p.id}),keepalive:true,signal:AbortSignal.timeout(12000)});
    recorded=sync.ok&&(await sync.json()).recorded===true;
   }catch{}
   f.innerHTML='<p role="status"><b>'+(recorded?'Request received and logged.':'Request received.')+'</b> Trevor will review your results before emailing your report.</p>';
