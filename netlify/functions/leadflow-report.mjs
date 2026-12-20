@@ -13,7 +13,8 @@ export default async function handler(req) {
   const key = readKey("LEADFLOW_API_KEY") || readKey("LEADFLOW_API_key");
   if(!key){console.warn("Leadflow configuration unavailable");return reply(503);}
   const [first,...last]=p.name.trim().split(/\s+/);
-  const lead={email:p.email.toLowerCase(),first_name:first||undefined,last_name:last.join(" ")||undefined,
+  // Leadflow selects the first stage for new opportunities and keeps existing open deals in place.
+  const lead={pipeline_id:"d4040d25-fb36-49bf-92bd-55ed3dbb3c29",email:p.email.toLowerCase(),first_name:first||undefined,last_name:last.join(" ")||undefined,
     company:p.company.trim()||undefined,tags:["fcs-workflow-report"],utm_source:"flatironscreativestudio.com",
     utm_medium:"website",utm_campaign:"professional_firms",landing_page:"https://flatironscreativestudio.com/services/ai-for-professional-firms/"};
   try{
@@ -21,6 +22,6 @@ export default async function handler(req) {
       headers:{"Authorization":"Bearer "+key.trim(),"Content-Type":"application/json"},body:JSON.stringify(lead),signal:AbortSignal.timeout(5500)});
     if(!response.ok){console.warn("Leadflow request failed",response.status);return reply(502);}
     const data=await response.json();
-    return reply(data.ok===true&&data.contact_id?200:502);
+    return reply(data.ok===true&&data.contact_id&&data.opportunity_id?200:502);
   }catch{return reply(502)}
 }
