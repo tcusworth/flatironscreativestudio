@@ -68,7 +68,6 @@ function offer(scores,k,m){
   f.innerHTML='<p role="status"><b>Request received.</b> Trevor will review your results before emailing your report.</p>';
   measure('generate_lead',{lead_source:'professional_firms',service_interest:'workflow_report'});
   if(reset)reset.disabled=false;
-  try{await fetch('/.netlify/functions/firm-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),keepalive:true})}catch{}
  };
 }
 
