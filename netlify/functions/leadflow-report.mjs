@@ -9,8 +9,8 @@ export default async function handler(req) {
   try{p=await req.json()}catch{return reply(400)}
   if(!p || ![p.name,p.company].every(x=>typeof x==="string"&&x.length<=80&&!/[<>\x00-\x1f]/.test(x)) ||
      typeof p.email!=="string"||p.email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(p.email)||/[<>,;\x00-\x1f]/.test(p.email)||p.email.split('@').length!==2)return reply(400);
-  const key=process.env.LEADFLOW_API_KEY;
-  if(!key)return reply(503);
+  const key=globalThis.Netlify?.env?.get?.("LEADFLOW_API_KEY") || process.env["LEADFLOW_API_KEY"];
+  if(!key){console.warn("Leadflow configuration unavailable");return reply(503);}
   const [first,...last]=p.name.trim().split(/\s+/);
   const lead={email:p.email.toLowerCase(),first_name:first||undefined,last_name:last.join(" ")||undefined,
     company:p.company.trim()||undefined,tags:["fcs-workflow-report"],utm_source:"flatironscreativestudio.com",
@@ -18,7 +18,7 @@ export default async function handler(req) {
   try{
     const response=await fetch("https://app.leadflowdesk.app/api/v1/leads",{method:"POST",redirect:"error",
       headers:{"Authorization":"Bearer "+key.trim(),"Content-Type":"application/json"},body:JSON.stringify(lead),signal:AbortSignal.timeout(5500)});
-    if(!response.ok)return reply(502);
+    if(!response.ok){console.warn("Leadflow request failed",response.status);return reply(502);}
     const data=await response.json();
     return reply(data.ok===true&&data.contact_id?200:502);
   }catch{return reply(502)}
