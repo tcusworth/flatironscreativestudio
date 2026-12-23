@@ -75,6 +75,19 @@ layout: base.njk
     </div>
     {% endif %}
 
+    {% if reviews %}
+    <h2 class="section-h svc-sub">What clients say</h2>
+    <div class="svc-reviews">
+      {% for r in reviews %}
+      <figure class="svc-review">
+        <blockquote>“{{ r.quote }}”</blockquote>
+        <figcaption><strong>{{ r.name }}</strong>{{ r.role }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="svc-reviews-src">Taken from Flatirons Creative Studio’s Google reviews.</p>
+    {% endif %}
+
     <h2 class="section-h svc-sub">What’s included</h2>
     <div class="svc-full-grid svc-detail-grid">
       {% for item in includes %}
@@ -156,6 +169,12 @@ layout: base.njk
 .svc-price-link { margin: 14px 0 0; }
 .svc-price-link a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .svc-pricing-note { max-width: 760px; margin: 0 0 14px; color: var(--ink-2); line-height: 1.7; }
+.svc-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 20px; }
+.svc-review { margin: 0; padding: 24px; background: var(--stone); border-radius: var(--radius); }
+.svc-review blockquote { margin: 0 0 16px; padding: 0; border: 0; font-size: 19px; line-height: 1.6; color: var(--ink); }
+.svc-review figcaption { color: var(--ink-2); }
+.svc-review figcaption strong { display: block; color: var(--ink); }
+.svc-reviews-src { margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
 .svc-buyer-guide { margin: 56px 0; padding: clamp(24px, 4vw, 40px); background: var(--stone); border-radius: var(--radius); }
 .svc-buyer-intro { max-width: 760px; color: var(--ink-2); line-height: 1.7; }
 .svc-buyer-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; margin: 28px 0 36px; padding: 0; list-style: none; }
