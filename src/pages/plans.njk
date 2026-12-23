@@ -1,0 +1,100 @@
+---
+layout: base.njk
+title: "Monthly Plans from $297 | Flatirons Creative Studio, Boulder"
+description: "Three monthly plans for small businesses in Boulder County and the Front Range: Found $297, Answered $497, Operating $697. Website build included."
+permalink: /plans/
+plans:
+  - name: Found
+    price: "$297"
+    for: "For businesses that customers can’t find yet."
+    points:
+      - Website built with no build fee, hosted and maintained
+      - Local SEO and your Google Business Profile
+      - Work to help AI assistants such as ChatGPT describe you correctly
+      - A text back to callers you miss
+      - A short monthly report in plain English
+  - name: Answered
+    price: "$497"
+    for: "For businesses that get calls while you’re busy working."
+    lead: "Everything in Found, plus:"
+    points:
+      - An AI voice assistant that answers calls day and night
+      - Online booking and website chat
+      - Review requests to your customers, and drafted replies
+  - name: Operating
+    price: "$697"
+    for: "For businesses with a team or more than one location."
+    lead: "Everything in Answered, plus:"
+    points:
+      - Campaigns to bring back past customers
+      - Follow-up on quotes and unpaid invoices
+      - New content each month for search and AI answers
+      - A strategy session every quarter
+faqs:
+  - q: Is the website really free?
+    a: "There is no build fee when you take any plan. If you cancel in the first three months, the $499 build fee applies and you keep the site. If you only want a website, it’s $499 one time with hosting included."
+  - q: What costs extra?
+    a: "Your domain name and any outside services you choose. Each plan includes an allowance for calls, texts and AI use, and use above it is billed separately. I’ll give you the allowance and the rates in writing before you sign up."
+  - q: Can I change plans?
+    a: "Yes. Start with the one that fits now and move up or down when your needs change."
+  - q: Do you guarantee rankings?
+    a: "No. Nobody can honestly promise a position on Google or in an AI answer. You’ll see what I did each month and what changed."
+---
+<div class="page-header">
+  <div class="inner">
+    <div class="section-label">Monthly plans</div>
+    <h1>Get found.<br>Get answered.</h1>
+    <p>Three plans for small businesses in Boulder County and along the Front Range. Every plan includes your website with no build fee, and you work directly with me.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="inner">
+    <div class="plans-grid">
+      {% for p in plans %}
+      <div class="plan-card">
+        <h2>{{ p.name }}</h2>
+        <p class="plan-price"><strong>{{ p.price }}</strong> a month</p>
+        <p class="plan-for">{{ p.for }}</p>
+        {% if p.lead %}<p class="plan-lead">{{ p.lead }}</p>{% endif %}
+        <ul>{% for x in p.points %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="plans-terms">If you cancel in the first three months, the $499 website build fee applies and you keep the site. Calls, texts and AI use above your plan’s allowance are billed separately.</p>
+
+    <h2 class="section-h plans-faq-h">Common questions</h2>
+    <div class="plans-faq">
+      {% for f in faqs %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="inner">
+    <h2>Not sure which one fits?</h2>
+    <p>Tell me how customers find and contact you now, and I’ll tell you which plan I’d pick, or whether you need one at all. Or call <a href="tel:+17204693477">(720) 469-3477</a>.</p>
+    <div class="cta-row">
+      <a href="/book/" class="btn btn-amber btn-xl" data-cal data-cta-location="plans-page">Book a free 30-minute call</a>
+      <a href="/contact/" class="btn btn-ghost-light btn-xl">Send me a message</a>
+    </div>
+  </div>
+</div>
+
+<style>
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px; }
+.plan-card { padding: 28px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--white, #fff); }
+.plan-card h2 { margin: 0 0 6px; font-size: 26px; }
+.plan-price { margin: 0 0 12px; color: var(--ink-2); }
+.plan-price strong { font-size: 40px; color: var(--ink); }
+.plan-for { margin: 0 0 16px; font-weight: 650; line-height: 1.5; color: var(--ink); }
+.plan-lead { margin: 0 0 8px; color: var(--ink-2); }
+.plan-card ul { margin: 0; padding-left: 20px; list-style: disc; color: var(--ink-2); line-height: 1.65; }
+.plan-card li { margin-bottom: 6px; }
+.plans-terms { max-width: 760px; margin: 24px 0 0; color: var(--ink-2); line-height: 1.7; }
+.plans-faq-h { margin: 56px 0 20px; }
+.plans-faq { max-width: 820px; }
+.plans-faq details { border-top: 1px solid var(--line); }
+.plans-faq summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 650; }
+.plans-faq details p { margin: 0; padding: 0 0 18px; color: var(--ink-2); line-height: 1.65; }
+</style>

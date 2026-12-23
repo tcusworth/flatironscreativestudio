@@ -17,20 +17,21 @@ layout: base.njk
       <span class="pricing-chip">{{ pricing }}</span>
     </div>
 
-    {% if pricingOptions %}
+    {% if showWebsitePricing %}
     <section class="svc-pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title" class="section-h">{{ pricingOptions.heading }}</h2>
-      <p class="svc-pricing-lead">{{ pricingOptions.lead }}</p>
+      <h2 id="pricing-title" class="section-h">{{ websitePricing.heading }}</h2>
+      <p class="svc-pricing-lead">{{ websitePricing.lead }}</p>
       <div class="svc-pricing-grid">
-        {% for o in pricingOptions.options %}
+        {% for o in websitePricing.options %}
         <div class="svc-price-card">
           <h3>{{ o.name }}</h3>
           <p class="svc-price"><strong>{{ o.price }}</strong> {{ o.note }}</p>
           <ul>{% for pt in o.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+          {% if o.link %}<p class="svc-price-link"><a href="{{ o.link.url }}">{{ o.link.label }}</a></p>{% endif %}
         </div>
         {% endfor %}
       </div>
-      {% for n in pricingOptions.notes %}<p class="svc-pricing-note">{{ n | safe }}</p>{% endfor %}
+      {% for n in websitePricing.notes %}<p class="svc-pricing-note">{{ n | safe }}</p>{% endfor %}
     </section>
     {% endif %}
 
@@ -152,6 +153,8 @@ layout: base.njk
 .svc-price { margin: 0 0 14px; color: var(--ink-2); }
 .svc-price strong { font-size: 36px; color: var(--ink); }
 .svc-price-card ul { margin: 0; padding-left: 20px; list-style: disc; color: var(--ink-2); line-height: 1.7; }
+.svc-price-link { margin: 14px 0 0; }
+.svc-price-link a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .svc-pricing-note { max-width: 760px; margin: 0 0 14px; color: var(--ink-2); line-height: 1.7; }
 .svc-buyer-guide { margin: 56px 0; padding: clamp(24px, 4vw, 40px); background: var(--stone); border-radius: var(--radius); }
 .svc-buyer-intro { max-width: 760px; color: var(--ink-2); line-height: 1.7; }

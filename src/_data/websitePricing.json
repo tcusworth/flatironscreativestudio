@@ -1,0 +1,35 @@
+{
+  "heading": "What a website costs",
+  "lead": "$499, or free when you take a monthly plan.",
+  "options": [
+    {
+      "name": "Just the website",
+      "price": "$499",
+      "note": "one time",
+      "points": [
+        "I design, write and build it",
+        "Hosting included",
+        "You own it"
+      ]
+    },
+    {
+      "name": "Website plus a monthly plan",
+      "price": "$0",
+      "note": "build fee, with a plan from $297 a month",
+      "points": [
+        "The same website, with no build fee",
+        "Hosting included",
+        "Ongoing help getting found and answering leads",
+        "If you cancel in the first three months, the $499 build fee applies and you keep the site"
+      ],
+      "link": {
+        "url": "/plans/",
+        "label": "Compare the monthly plans"
+      }
+    }
+  ],
+  "notes": [
+    "<strong>Why free with a plan?</strong> A good website is where the rest of the work starts. If I’m helping you get found and answer leads each month, I don’t charge to build it.",
+    "<strong>What you pay for either way:</strong> your domain name, plus any outside services you choose, such as online booking. Included hosting covers a standard small business site."
+  ]
+}
