@@ -21,6 +21,13 @@
   to = "/.netlify/functions/upload-complete"
   status = 200
 
+# The old local-business offer page had terms that no longer apply.
+[[redirects]]
+  from = "/local-business/*"
+  to = "/plans/"
+  status = 301
+  force = true
+
 # The upload page is token-gated in the browser; keep it out of search results.
 [[headers]]
   for = "/upload/*"
